@@ -2,8 +2,21 @@ import './productCard.css'
 
 function ProductCard
   ({
-    products
+    products,
+    favorites,
+    cart,
+    onCart,
+    onFavorites,
+    onProducts
     }) {
+
+  function forFavorites(id) {
+    if (typeof id !== 'number') {
+      return
+    }
+
+    onProducts((products) => [...products].map((favorite) => favorite.id === id ? {...favorite, isFavorite: !favorite.isFavorite}: favorite))
+  }
 
   return (
     <section className='catalog'>
@@ -21,8 +34,8 @@ function ProductCard
               </div>
               <svg
                 className="product__card__favorite-icon" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" strokeWidth="1.8"
-                strokeLinecap="round" strokeLinejoin="round">
+                fill={product.isFavorite ? 'red' : 'none'} stroke='currentColor' strokeWidth="1.8"
+                strokeLinecap="round" strokeLinejoin="round" onClick={(() => forFavorites(product.id))}>
                 <path 
                   d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
               </svg>
@@ -34,7 +47,10 @@ function ProductCard
               <h2 className='product__card__title'>{product.title}</h2>
               <div className='product__card__rating'>Rating: {product.rating}</div>
               <div className='product__card__price'>${product.price}</div>
-              <button className='product__card__button' disabled={!product.inStock}>Add to cart</button>
+              <button className='product__card__button' 
+                disabled={!product.inStock}
+                onClick={(() => onCart((prev) => [...prev, product]))}>Add to cart
+              </button>
             </div>
         </div>
       )
