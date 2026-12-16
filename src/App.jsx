@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Header from './components/Header'
 import Catalog from './pages/catalog/catalog'
 import './App.css'
@@ -12,6 +12,7 @@ const products = [
     rating: 4.9,
     image: 'https://placehold.co/600x400?text=iPhone+16+Pro',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 2,
@@ -21,6 +22,7 @@ const products = [
     rating: 4.8,
     image: 'https://placehold.co/600x400?text=Galaxy+S25',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 3,
@@ -30,6 +32,7 @@ const products = [
     rating: 4.7,
     image: 'https://placehold.co/600x400?text=Pixel+9',
     inStock: false,
+    isFavorite: false
   },
   {
     id: 4,
@@ -39,6 +42,7 @@ const products = [
     rating: 4.9,
     image: 'https://placehold.co/600x400?text=MacBook+Air',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 5,
@@ -48,6 +52,7 @@ const products = [
     rating: 4.8,
     image: 'https://placehold.co/600x400?text=Dell+XPS+15',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 6,
@@ -57,6 +62,7 @@ const products = [
     rating: 4.6,
     image: 'https://placehold.co/600x400?text=ASUS+Zenbook',
     inStock: false,
+    isFavorite: false
   },
   {
     id: 7,
@@ -66,6 +72,7 @@ const products = [
     rating: 4.9,
     image: 'https://placehold.co/600x400?text=Sony+Headphones',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 8,
@@ -75,6 +82,7 @@ const products = [
     rating: 4.8,
     image: 'https://placehold.co/600x400?text=AirPods+Pro+2',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 9,
@@ -84,6 +92,7 @@ const products = [
     rating: 4.5,
     image: 'https://placehold.co/600x400?text=JBL+Tune+770NC',
     inStock: false,
+    isFavorite: false
   },
   {
     id: 10,
@@ -93,6 +102,7 @@ const products = [
     rating: 4.8,
     image: 'https://placehold.co/600x400?text=Apple+Watch',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 11,
@@ -102,6 +112,7 @@ const products = [
     rating: 4.6,
     image: 'https://placehold.co/600x400?text=Galaxy+Watch',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 12,
@@ -111,6 +122,7 @@ const products = [
     rating: 4.4,
     image: 'https://placehold.co/600x400?text=Xiaomi+Band',
     inStock: false,
+    isFavorite: false
   },
   {
     id: 13,
@@ -120,6 +132,7 @@ const products = [
     rating: 4.8,
     image: 'https://placehold.co/600x400?text=iPad+Air',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 14,
@@ -129,6 +142,7 @@ const products = [
     rating: 4.7,
     image: 'https://placehold.co/600x400?text=Galaxy+Tab',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 15,
@@ -138,6 +152,7 @@ const products = [
     rating: 4.5,
     image: 'https://placehold.co/600x400?text=Xiaomi+Pad',
     inStock: false,
+    isFavorite: false
   },
   {
     id: 16,
@@ -147,6 +162,7 @@ const products = [
     rating: 4.9,
     image: 'https://placehold.co/600x400?text=Logitech+Mouse',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 17,
@@ -156,6 +172,7 @@ const products = [
     rating: 4.7,
     image: 'https://placehold.co/600x400?text=Keychron+K2',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 18,
@@ -165,6 +182,7 @@ const products = [
     rating: 4.6,
     image: 'https://placehold.co/600x400?text=Anker+PowerBank',
     inStock: false,
+    isFavorite: false
   },
   {
     id: 19,
@@ -174,6 +192,7 @@ const products = [
     rating: 4.9,
     image: 'https://placehold.co/600x400?text=PlayStation+5',
     inStock: true,
+    isFavorite: false
   },
   {
     id: 20,
@@ -183,6 +202,7 @@ const products = [
     rating: 4.7,
     image: 'https://placehold.co/600x400?text=Xbox+Controller',
     inStock: true,
+    isFavorite: false
   },
 ];
 
@@ -192,6 +212,18 @@ function App() {
   const [search, setSearch] = useState('')
   const [favorite, setFavorite] = useState(0)
   const [cart, setCart] = useState(0)
+  const [cartArray, setCartArray] = useState(JSON.parse(localStorage.getItem('cartArray')) ?? [])
+  const [favoritesArray, setFavoritesArray] = useState(JSON.parse(localStorage.getItem('favoritesArray')) ?? [])
+
+  useEffect(() => {
+    localStorage.setItem('cartArray', JSON.stringify(cartArray))
+    setCart(cartArray.length)
+  }, [cartArray])
+
+  useEffect(() => {
+    localStorage.setItem('favoritesArray', JSON.stringify(favoritesArray))
+    setFavorite(favoritesArray.length)
+  }, [favoritesArray])
 
   return (
     <main>
@@ -202,8 +234,17 @@ function App() {
         favoriteCount={favorite}
         onNavigate={setPage}
         onSearch={setSearch}
-         />
-      < Catalog />
+      />
+
+      <div className="container">
+        {page === 'catalog' 
+          ? < Catalog 
+              items={products}
+              funcFavorites={setFavoritesArray}
+              funcCart={setCartArray}
+            /> 
+          : ''}
+      </div>
     </main>
   )
 }
