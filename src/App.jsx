@@ -212,8 +212,14 @@ function App() {
   const [search, setSearch] = useState('')
   const [favorite, setFavorite] = useState(0)
   const [cart, setCart] = useState(0)
+  const [productsArray, setProductsArray] = useState(JSON.parse(localStorage.getItem('products')) ?? products)
   const [cartArray, setCartArray] = useState(JSON.parse(localStorage.getItem('cartArray')) ?? [])
   const [favoritesArray, setFavoritesArray] = useState(JSON.parse(localStorage.getItem('favoritesArray')) ?? [])
+
+  useEffect(() => {
+    localStorage.setItem('products', JSON.stringify(productsArray))
+    setFavoritesArray(() => productsArray.filter((product) => product.isFavorite))
+  }, [productsArray])
 
   useEffect(() => {
     localStorage.setItem('cartArray', JSON.stringify(cartArray))
@@ -239,9 +245,10 @@ function App() {
       <div className="container">
         {page === 'catalog' 
           ? < Catalog 
-              items={products}
+              items={productsArray}
               funcFavorites={setFavoritesArray}
               funcCart={setCartArray}
+              funcProducts={setProductsArray}
             /> 
           : ''}
       </div>
