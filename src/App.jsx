@@ -1,6 +1,190 @@
 import { useState } from 'react'
 import Header from './components/Header'
+import Catalog from './pages/catalog/catalog'
 import './App.css'
+
+const products = [
+  {
+    id: 1,
+    title: 'iPhone 16 Pro',
+    price: 1199,
+    category: 'Smartphones',
+    rating: 4.9,
+    image: 'https://placehold.co/600x400?text=iPhone+16+Pro',
+    inStock: true,
+  },
+  {
+    id: 2,
+    title: 'Samsung Galaxy S25',
+    price: 999,
+    category: 'Smartphones',
+    rating: 4.8,
+    image: 'https://placehold.co/600x400?text=Galaxy+S25',
+    inStock: true,
+  },
+  {
+    id: 3,
+    title: 'Google Pixel 9',
+    price: 799,
+    category: 'Smartphones',
+    rating: 4.7,
+    image: 'https://placehold.co/600x400?text=Pixel+9',
+    inStock: false,
+  },
+  {
+    id: 4,
+    title: 'MacBook Air M3',
+    price: 1299,
+    category: 'Laptops',
+    rating: 4.9,
+    image: 'https://placehold.co/600x400?text=MacBook+Air',
+    inStock: true,
+  },
+  {
+    id: 5,
+    title: 'Dell XPS 15',
+    price: 1599,
+    category: 'Laptops',
+    rating: 4.8,
+    image: 'https://placehold.co/600x400?text=Dell+XPS+15',
+    inStock: true,
+  },
+  {
+    id: 6,
+    title: 'ASUS Zenbook 14',
+    price: 1099,
+    category: 'Laptops',
+    rating: 4.6,
+    image: 'https://placehold.co/600x400?text=ASUS+Zenbook',
+    inStock: false,
+  },
+  {
+    id: 7,
+    title: 'Sony WH-1000XM5',
+    price: 349,
+    category: 'Headphones',
+    rating: 4.9,
+    image: 'https://placehold.co/600x400?text=Sony+Headphones',
+    inStock: true,
+  },
+  {
+    id: 8,
+    title: 'AirPods Pro 2',
+    price: 249,
+    category: 'Headphones',
+    rating: 4.8,
+    image: 'https://placehold.co/600x400?text=AirPods+Pro+2',
+    inStock: true,
+  },
+  {
+    id: 9,
+    title: 'JBL Tune 770NC',
+    price: 129,
+    category: 'Headphones',
+    rating: 4.5,
+    image: 'https://placehold.co/600x400?text=JBL+Tune+770NC',
+    inStock: false,
+  },
+  {
+    id: 10,
+    title: 'Apple Watch Series 10',
+    price: 399,
+    category: 'Smartwatches',
+    rating: 4.8,
+    image: 'https://placehold.co/600x400?text=Apple+Watch',
+    inStock: true,
+  },
+  {
+    id: 11,
+    title: 'Samsung Galaxy Watch 7',
+    price: 299,
+    category: 'Smartwatches',
+    rating: 4.6,
+    image: 'https://placehold.co/600x400?text=Galaxy+Watch',
+    inStock: true,
+  },
+  {
+    id: 12,
+    title: 'Xiaomi Smart Band 9',
+    price: 49,
+    category: 'Smartwatches',
+    rating: 4.4,
+    image: 'https://placehold.co/600x400?text=Xiaomi+Band',
+    inStock: false,
+  },
+  {
+    id: 13,
+    title: 'iPad Air M2',
+    price: 699,
+    category: 'Tablets',
+    rating: 4.8,
+    image: 'https://placehold.co/600x400?text=iPad+Air',
+    inStock: true,
+  },
+  {
+    id: 14,
+    title: 'Samsung Galaxy Tab S10',
+    price: 849,
+    category: 'Tablets',
+    rating: 4.7,
+    image: 'https://placehold.co/600x400?text=Galaxy+Tab',
+    inStock: true,
+  },
+  {
+    id: 15,
+    title: 'Xiaomi Pad 7',
+    price: 399,
+    category: 'Tablets',
+    rating: 4.5,
+    image: 'https://placehold.co/600x400?text=Xiaomi+Pad',
+    inStock: false,
+  },
+  {
+    id: 16,
+    title: 'Logitech MX Master 3S',
+    price: 99,
+    category: 'Accessories',
+    rating: 4.9,
+    image: 'https://placehold.co/600x400?text=Logitech+Mouse',
+    inStock: true,
+  },
+  {
+    id: 17,
+    title: 'Keychron K2 Pro',
+    price: 119,
+    category: 'Accessories',
+    rating: 4.7,
+    image: 'https://placehold.co/600x400?text=Keychron+K2',
+    inStock: true,
+  },
+  {
+    id: 18,
+    title: 'Anker 737 Power Bank',
+    price: 89,
+    category: 'Accessories',
+    rating: 4.6,
+    image: 'https://placehold.co/600x400?text=Anker+PowerBank',
+    inStock: false,
+  },
+  {
+    id: 19,
+    title: 'Sony PlayStation 5',
+    price: 499,
+    category: 'Gaming',
+    rating: 4.9,
+    image: 'https://placehold.co/600x400?text=PlayStation+5',
+    inStock: true,
+  },
+  {
+    id: 20,
+    title: 'Xbox Wireless Controller',
+    price: 59,
+    category: 'Gaming',
+    rating: 4.7,
+    image: 'https://placehold.co/600x400?text=Xbox+Controller',
+    inStock: true,
+  },
+];
 
 function App() {
 
@@ -10,7 +194,7 @@ function App() {
   const [cart, setCart] = useState(0)
 
   return (
-    <>
+    <main>
       < Header 
         activePage={page} 
         searchValue={search}
@@ -19,7 +203,8 @@ function App() {
         onNavigate={setPage}
         onSearch={setSearch}
          />
-    </>
+      < Catalog />
+    </main>
   )
 }
 
