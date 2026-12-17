@@ -1,4 +1,5 @@
 import './productCard.css'
+import { memo } from 'react'
 
 function ProductCard
   ({
@@ -36,7 +37,7 @@ function ProductCard
       <h1>Catalog</h1>
       <div className='product'>
         {products.length !== 0 
-          && 
+          ? 
         products.map((product) => {
         return (
           <div key={product.id} className='product__card'>
@@ -67,10 +68,11 @@ function ProductCard
             </div>
         </div>
       )
-    })}
+    }) 
+    : <h2 className='no-found'>Nothing was found</h2>}
       </div>
     </section>
   )
 }
 
-export default ProductCard
+export default memo(ProductCard)
