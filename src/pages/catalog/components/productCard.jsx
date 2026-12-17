@@ -10,6 +10,19 @@ function ProductCard
     onProducts
     }) {
 
+  function forCart(object) {
+
+    onCart((prev) => { 
+      const getItem = [...prev].find((product) => product.id === object.id)
+
+      if (getItem) {
+        return [...prev].map((product) => product.id === object.id ? {...product, quantity: product.quantity + 1} : product)
+      }
+
+      return [...prev, {...object, quantity: 1}]
+    })
+  }
+
   function forFavorites(id) {
     if (typeof id !== 'number') {
       return
@@ -49,7 +62,7 @@ function ProductCard
               <div className='product__card__price'>${product.price}</div>
               <button className='product__card__button' 
                 disabled={!product.inStock}
-                onClick={(() => onCart((prev) => [...prev, product]))}>Add to cart
+                onClick={(() => { forCart(product) })}>Add to cart
               </button>
             </div>
         </div>
