@@ -14,6 +14,11 @@ h1 {
   row-gap: 30px;
 }
 
+.no-found {
+  font-size: 40px;
+  color: #A5A5B5
+}
+
 /* Отсек: другое */
 
 .product__card__other {
@@ -133,6 +138,10 @@ h1 {
     padding: 15px;
   }
 
+  .no-found {
+    font-size: 34px;
+  }
+
   .product {
     justify-content: center;
     column-gap: 20px;
@@ -163,6 +172,10 @@ h1 {
   h1 {
     font-size: 28px;
     padding: 15px 10px;
+  }
+
+  .no-found {
+    font-size: 28px;
   }
 
   .product {
