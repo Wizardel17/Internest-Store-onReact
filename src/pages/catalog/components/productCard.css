@@ -1,5 +1,11 @@
 /* Общее */
 
+h1 {
+  padding: 20px;
+  font-size: 40px;
+  text-align: center;
+}
+
 .product {
   display: flex;
   flex-wrap: wrap;
