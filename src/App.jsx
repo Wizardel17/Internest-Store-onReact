@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Header from './components/Header'
 import Catalog from './pages/catalog/catalog'
 import './App.css'
@@ -223,13 +223,27 @@ function App() {
 
   useEffect(() => {
     localStorage.setItem('cartArray', JSON.stringify(cartArray))
-    setCart(cartArray.length)
+    setCart((() => cartArray.reduce((acc, item) => acc += item.quantity, 0)))
   }, [cartArray])
 
   useEffect(() => {
     localStorage.setItem('favoritesArray', JSON.stringify(favoritesArray))
     setFavorite(favoritesArray.length)
   }, [favoritesArray])
+
+  const result = useMemo(() => {
+    if (page === 'catalog') {
+      return productsArray.filter((product) => product.title.toLowerCase().includes((search.toLowerCase())))
+    }
+
+    if (page === 'favorites') {
+      return favoritesArray.filter((product) => product.title.toLowerCase(search.toLowerCase()))
+    }
+
+    if (page === 'cart') {
+      return cartArray.filter((product) => product.title.toLowerCase(search.toLowerCase()))
+    }
+  }, [search, page])
 
   return (
     <main>
@@ -245,7 +259,7 @@ function App() {
       <div className="container">
         {page === 'catalog' 
           ? < Catalog 
-              items={productsArray}
+              items={result}
               funcFavorites={setFavoritesArray}
               funcCart={setCartArray}
               funcProducts={setProductsArray}
