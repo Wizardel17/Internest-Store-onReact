@@ -206,15 +206,35 @@ const products = [
   },
 ];
 
+const sorted = {
+  'lowPrice': ((a, b) => a.price - b.price),
+  'highPrice': ((a, b) => b.price - a.price),
+  'rating': ((a, b) => b.rating - a.rating),
+  'A-Z': ((a, b) => a.title.localeCompare(b.title)),
+  'Z-A': ((a, b) => b.title.localeCompare(a.title)),
+  'inStock': ((product) => product.inStock),
+  'outOfStock': ((product) => !product.inStock),
+  'firstPrice': ((product) => product.price >= 0 && product.price <= 100),
+  'secondPrice': ((product) => product.price >= 100 && product.price <= 500),
+  'thirdPrice': ((product) => product.price >= 500 && product.price <= 1500)
+}
+
 function App() {
 
   const [page, setPage] = useState('catalog')
   const [search, setSearch] = useState('')
+
   const [favorite, setFavorite] = useState(0)
   const [cart, setCart] = useState(0)
+
   const [productsArray, setProductsArray] = useState(JSON.parse(localStorage.getItem('products')) ?? products)
   const [cartArray, setCartArray] = useState(JSON.parse(localStorage.getItem('cartArray')) ?? [])
   const [favoritesArray, setFavoritesArray] = useState(JSON.parse(localStorage.getItem('favoritesArray')) ?? [])
+
+  const [sortDifferent, setSortDifferent] = useState('')
+  const [sortCategory, setSortCategory] = useState('')
+  const [sortStock, setSortStock] = useState('')
+  const [sortPrice, setSortPrice] = useState('')
 
   useEffect(() => {
     localStorage.setItem('products', JSON.stringify(productsArray))
@@ -232,18 +252,38 @@ function App() {
   }, [favoritesArray])
 
   const result = useMemo(() => {
+    let array = [...productsArray]
+
     if (page === 'catalog') {
-      return productsArray.filter((product) => product.title.toLowerCase().includes((search.toLowerCase())))
+      array = productsArray.filter((product) => product.title.toLowerCase().includes((search.toLowerCase())))
     }
 
     if (page === 'favorites') {
-      return favoritesArray.filter((product) => product.title.toLowerCase(search.toLowerCase()))
+      array = favoritesArray.filter((product) => product.title.toLowerCase().includes(search.toLowerCase()))
     }
 
     if (page === 'cart') {
-      return cartArray.filter((product) => product.title.toLowerCase(search.toLowerCase()))
+      return cartArray.filter((product) => product.title.toLowerCase().includes(search.toLowerCase()))
     }
-  }, [search, page])
+
+    if (sortDifferent !== '') {
+      array = array.sort(sorted[sortDifferent])
+    }
+
+    if (sortCategory !== '') {
+      array = array.filter((product) => product.category === sortCategory)
+    }
+
+    if (sortStock !== '') {
+      array = array.filter(sorted[sortStock])
+    }
+
+    if (sortPrice !== '') {
+      array = array.filter(sorted[sortPrice])
+    }
+
+    return array
+  }, [productsArray, search, page, sortDifferent, sortCategory, sortPrice, sortStock])
 
   return (
     <main>
@@ -263,6 +303,10 @@ function App() {
               funcFavorites={setFavoritesArray}
               funcCart={setCartArray}
               funcProducts={setProductsArray}
+              funcDiff={setSortDifferent}
+              funcCategory={setSortCategory}
+              funcStock={setSortStock}
+              funcPrice={setSortPrice}
             /> 
           : ''}
       </div>
