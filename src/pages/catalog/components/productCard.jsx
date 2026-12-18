@@ -4,23 +4,18 @@ import { memo } from 'react'
 function ProductCard
   ({
     products,
-    favorites,
-    cart,
     onCart,
-    onFavorites,
     onProducts
     }) {
 
   function forCart(object) {
 
-    onCart((prev) => { 
+    onProducts((prev) => { 
       const getItem = [...prev].find((product) => product.id === object.id)
 
       if (getItem) {
         return [...prev].map((product) => product.id === object.id ? {...product, quantity: product.quantity + 1} : product)
       }
-
-      return [...prev, {...object, quantity: 1}]
     })
   }
 
@@ -34,7 +29,6 @@ function ProductCard
 
   return (
     <section className='catalog'>
-      <h1>Catalog</h1>
       <div className='product'>
         {products.length !== 0 
           ? 
