@@ -1,0 +1,81 @@
+.sort {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding-block: 20px;
+    background-color: #191824;
+    border-radius: 20px;
+}
+
+.sort--def {
+    padding: 8px 15px;
+    font-weight: 700;
+    border: 1px solid #2B293A;
+    color: #FFFFFF;
+    background-color: #191824;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease
+}
+
+.sort__button {
+  padding: 10px 15px;
+  color: #713CFF;
+  outline: 0;
+  background-color: #191824;
+  border: 1px solid #2B293A;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.2s ease
+}
+
+.sort--def:hover {
+    background-color: #242033;
+    border-color: #493477
+}
+
+.sort__button:active {
+  transform: scale(0.97);
+  background-color: #242033;
+}
+
+/* Laptop — 1024px */
+@media (max-width: 1024px) {
+  .sort {
+    gap: 30px;
+    padding: 18px;
+  }
+}
+
+/* Tablet — 768px */
+@media (max-width: 768px) {
+  .sort {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 15px;
+  }
+
+  .sort--def,
+  .sort__button {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile — 375px */
+@media (max-width: 480px) {
+  .sort {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .sort--def,
+  .sort__button {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+}
