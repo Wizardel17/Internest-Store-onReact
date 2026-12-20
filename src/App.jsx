@@ -1,6 +1,7 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import Header from './components/Header'
 import Catalog from './pages/catalog/catalog'
+import Cart from './pages/basket/basket'
 import './App.css'
 
 const products = [
@@ -272,6 +273,14 @@ function App() {
     setFavorite(favoritesArray.length)
   }, [favoritesArray])
 
+  const deleteGood = useCallback((id) => {
+    if (typeof id !== 'number') {
+      throw Error('Bad parametr')
+    }
+    setCartArray((prev) => [...prev].filter((product) => product.id !== id))
+    setProductsArray((prev) => [...prev].map((product) => product.id === id ? {...product, quantity: 0} : product))
+  }, [])
+
   const result = useMemo(() => {
     let array = [...productsArray]
 
@@ -304,7 +313,7 @@ function App() {
     }
 
     return array
-  }, [productsArray, search, page, sortDifferent, sortCategory, sortPrice, sortStock])
+  }, [productsArray, cartArray, search, page, sortDifferent, sortCategory, sortPrice, sortStock])
 
   return (
     <main>
@@ -327,7 +336,12 @@ function App() {
               funcStock={setSortStock}
               funcPrice={setSortPrice}
             /> 
-          : ''}
+          : page === 'cart'
+          ? < Cart 
+              products={result}
+              onProducts={deleteGood}
+            /> 
+          : null}
       </div>
     </main>
   )
