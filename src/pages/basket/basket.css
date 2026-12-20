@@ -1,3 +1,5 @@
+/*  Общее */
+
 .cart {
     display: grid;
     grid-template-columns: 7fr 3fr
@@ -11,12 +13,6 @@
 .subtitle {
     color: gray;
     font-size: 15px;
-}
-
-.cart__goods__wrapper {
-    display: flex;
-    justify-content: space-between;
-    padding-block: 20px;
 }
 
 .cart__goods__reset, .card__delete {
@@ -39,6 +35,43 @@
     background-color: #762B38;
     transform: scale(0.97)
 }
+
+.goCatalog {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 10px 18px;
+    color: #B7A1FF;
+    background-color: #211F2D;
+    border: 1px solid #353145;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.goCatalog:hover {
+    background-color: #302747;
+    border-color: #713CFF;
+    color: #FFFFFF;
+}
+
+.goCatalog:active {
+    background-color: #713CFF;
+    transform: scale(0.97);
+}
+
+/*  Отсек: с заголовками и кнопкой */
+
+.cart__goods__wrapper {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 20px;
+}
+
+/*  Отсек: карточки */
 
 .cart__goods__cards {
     display: flex;
@@ -130,6 +163,8 @@ span {
     padding-inline: 25px;
     align-self: center;
 }
+
+/*  Отсек: итого */
 
 .cart__result {
     margin-top: 100px;
@@ -268,9 +303,6 @@ span {
 
 /* Mobile — 480px */
 @media (max-width: 480px) {
-    h1 {
-        font-size: 30px;
-    }
 
     .subtitle {
         font-size: 13px;
@@ -346,5 +378,10 @@ span {
     .cart__result__btn {
         width: 100%;
         padding: 14px;
+    }
+
+    .goCatalog {
+        padding: 9px 14px;
+        font-size: 13px;
     }
 }
