@@ -1,0 +1,19 @@
+h1 {
+  padding: 20px;
+  font-size: 40px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 34px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 28px;
+        padding: 15px 10px;
+    }
+}
