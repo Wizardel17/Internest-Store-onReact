@@ -5,7 +5,13 @@ function Cart
     return (
         <section className='cart'>
             <div className='cart__goods'>
-                <div></div>
+                <div>
+                    <div className='cart__goods__title'>
+                        <h1>Cart</h1>
+                        <div>Your goods are here</div>
+                    </div>
+                    <button>Reset cart</button>
+                </div>
                 <div className='cart__goods__cards'>
                     {products.map((product) => {
                         return (
@@ -32,7 +38,13 @@ function Cart
                 </div>
             </div>
             <div className='cart__result'>
-
+                    <h2>Result</h2>
+                    <div className='cart__result__about'>
+                        <div>Goods: {products.length}</div>
+                        <div>Units of goods: {products.reduce((acc, item) => acc += item.quantity, 0)}</div>
+                        <div>Result summa: {products.reduce((acc, item) => acc += (item.quantity * item.price), 0)}</div>
+                    </div>
+                    <button>Add an order</button>
             </div>
         </section>
     )
