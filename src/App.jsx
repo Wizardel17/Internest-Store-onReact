@@ -339,7 +339,9 @@ function App() {
           : page === 'cart'
           ? < Cart 
               products={result}
-              onProducts={deleteGood}
+              deleteProducts={deleteGood}
+              onProducts={setProductsArray}
+              page={setPage}
             /> 
           : null}
       </div>
