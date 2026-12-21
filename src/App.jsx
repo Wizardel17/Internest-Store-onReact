@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react'
 import Header from './components/Header'
 import Catalog from './pages/catalog/catalog'
 import Cart from './pages/basket/basket'
+import Favorites from './pages/favorites/favorites'
 import './App.css'
 
 const products = [
@@ -289,7 +290,7 @@ function App() {
     }
 
     if (page === 'favorites') {
-      array = favoritesArray.filter((product) => product.title.toLowerCase().includes(search.toLowerCase()))
+      return favoritesArray.filter((product) => product.title.toLowerCase().includes(search.toLowerCase()))
     }
 
     if (page === 'cart') {
@@ -343,6 +344,12 @@ function App() {
               onProducts={setProductsArray}
               page={setPage}
             /> 
+          : page === 'favorites'
+          ? < Favorites 
+              products={result}
+              onProducts={setProductsArray}
+              onPage={setPage}
+            />
           : null}
       </div>
     </main>
