@@ -1,5 +1,5 @@
 import './basket.css'
-import { memo, useState } from 'react'
+import { memo, useState, useEffect } from 'react'
 
 function Cart
     ({
@@ -46,12 +46,14 @@ function Cart
     function submitForm(event) {
         event.preventDefault()
 
-        if (name.length <=5 || !(email.includes('@')) || !(phoneRegex.test(phone) || city.length <= 2 || address.length <= 8)) {
+        if (name.length <=5 || !(email.includes('@')) || !(phoneRegex.test(phone)) || city.length <= 2 || address.length <= 8) {
             setClickForm(true)
+            console.log(name, email, phone, city, address)
             return
         }
 
         reset()
+        console.log(name, email, phone, city, address)
         setSendForm(true)
     }
 
