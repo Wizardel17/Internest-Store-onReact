@@ -238,7 +238,8 @@ const sorted = {
   'outOfStock': ((product) => !product.inStock),
   'firstPrice': ((product) => product.price >= 0 && product.price <= 100),
   'secondPrice': ((product) => product.price >= 100 && product.price <= 500),
-  'thirdPrice': ((product) => product.price >= 500 && product.price <= 1500)
+  'thirdPrice': ((product) => product.price >= 500 && product.price <= 1500),
+  'anyPrice': ((product) => product.price >= 0)
 }
 
 function App() {
@@ -314,7 +315,7 @@ function App() {
     }
 
     return array
-  }, [productsArray, cartArray, search, page, sortDifferent, sortCategory, sortPrice, sortStock])
+  }, [productsArray, cartArray, favoritesArray, search, page, sortDifferent, sortCategory, sortPrice, sortStock])
 
   return (
     <main>
