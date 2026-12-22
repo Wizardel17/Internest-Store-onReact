@@ -48,7 +48,7 @@ function Header({
           type="text"
           placeholder="Search products..."
           value={searchValue}
-          onChange={(event) => onSearch(event.target.value)}
+          onChange={((event) => onSearch(event.target.value))}
         />
       </div>
 
