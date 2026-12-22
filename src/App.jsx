@@ -278,7 +278,7 @@ function App() {
     if (typeof id !== 'number') {
       throw Error('Bad parametr')
     }
-    setCartArray((prev) => [...prev].filter((product) => product.id !== id))
+
     setProductsArray((prev) => [...prev].map((product) => product.id === id ? {...product, quantity: 0} : product))
   }, [])
 
@@ -294,7 +294,7 @@ function App() {
     }
 
     if (page === 'cart') {
-      return cartArray.filter((product) => product.title.toLowerCase().includes(search.toLowerCase()))
+      return cartArray
     }
 
     if (sortDifferent !== '') {
