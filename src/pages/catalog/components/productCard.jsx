@@ -7,7 +7,7 @@ function ProductCard
     }) {
 
   function forCart(object) {
-    if (typeof object !== object || Array.isArray(object) || object === null) {
+    if (typeof object !== object && Array.isArray(object) && object === null) {
       throw Error('Bad object')
     }
 
