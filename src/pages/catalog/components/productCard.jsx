@@ -1,14 +1,15 @@
 import './productCard.css'
-import { memo } from 'react'
 
 function ProductCard
   ({
     products,
-    onCart,
     onProducts
     }) {
 
   function forCart(object) {
+    if (typeof object !== object || Array.isArray(object) || object === null) {
+      throw Error('Bad object')
+    }
 
     onProducts((prev) => { 
       const getItem = [...prev].find((product) => product.id === object.id)
@@ -69,4 +70,4 @@ function ProductCard
   )
 }
 
-export default memo(ProductCard)
+export default ProductCard
